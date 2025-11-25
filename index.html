@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Mô phỏng Khởi động Máy tính</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #eef3f7;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 20px;
+  }
+
+  .container {
+    display: flex;
+    gap: 40px;
+    margin-top: 30px;
+  }
+
+  /* --- PC --- */
+  .pc {
+    width: 180px;
+    height: 300px;
+    background: #2f2f2f;
+    border-radius: 10px;
+    position: relative;
+    box-shadow: 0 0 10px #888;
+  }
+  .pc .power-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #444;
+    border: 2px solid #999;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    cursor: pointer;
+  }
+  .pc .light {
+    width: 10px;
+    height: 10px;
+    background: #222;
+    border-radius: 50%;
+    position: absolute;
+    top: 60px;
+    right: 25px;
+  }
+
+  /* --- Màn hình --- */
+  .monitor {
+    width: 380px;
+    height: 240px;
+    background: #000;
+    border: 6px solid #222;
+    border-radius: 6px;
+    position: relative;
+    box-shadow: 0 0 10px #777;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+  }
+
+  .monitor .power-btn {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #333;
+    border: 2px solid #888;
+    position: absolute;
+    bottom: 10px;
+    right: 15px;
+    cursor: pointer;
+  }
+
+  .monitor .light {
+    width: 10px;
+    height: 10px;
+    background: #111;
+    border-radius: 50%;
+    position: absolute;
+    bottom: 40px;
+    right: 21px;
+  }
+
+  /* Khung chân đế màn hình*/
+  .stand {
+    width: 80px;
+    height: 10px;
+    background: #222;
+    margin: 0 auto;
+  }
+
+  .base {
+    width: 160px;
+    height: 20px;
+    background: #333;
+    margin: 0 auto;
+    border-radius: 5px;
+  }
+</style>
+</head>
+<body>
+<h2>Mô phỏng Khởi động Máy tính – Nhấn nút nguồn</h2>
+<p>Gồm 1 PC và 1 màn hình. Nhấn đúng thứ tự để khởi động.</p>
+
+<div class="container">
+  <!-- PC -->
+  <div class="pc" id="pc">
+    <div class="power-btn" id="pcPower"></div>
+    <div class="light" id="pcLight"></div>
+  </div>
+
+  <!-- Monitor -->
+  <div>
+    <div class="monitor" id="monitor">
+      <span id="screenText">MÀN HÌNH TẮT</span>
+      <div class="power-btn" id="monPower"></div>
+      <div class="light" id="monLight"></div>
+    </div>
+    <div class="stand"></div>
+    <div class="base"></div>
+  </div>
+</div>
+
+<script>
+let pcOn = false;
+let monOn = false;
+
+const pcPower = document.getElementById("pcPower");
+const pcLight = document.getElementById("pcLight");
+const monPower = document.getElementById("monPower");
+const monLight = document.getElementById("monLight");
+const screenText = document.getElementById("screenText");
+
+// PC POWER
+pcPower.onclick = () => {
+  pcOn = !pcOn;
+  pcLight.style.background = pcOn ? "lime" : "#222";
+  checkBoot();
+};
+
+// MONITOR POWER (Cảm ứng)
+monPower.onclick = () => {
+  monOn = !monOn;
+  monLight.style.background = monOn ? "lime" : "#111";
+  checkBoot();
+};
+
+function checkBoot() {
+  if (pcOn && monOn) {
+    screenText.innerHTML = "ĐANG KHỞI ĐỘNG...";
+    setTimeout(() => {
+      screenText.innerHTML = "Windows 10";
+    }, 1500);
+  } else if (!monOn) {
+    screenText.innerHTML = "MÀN HÌNH TẮT";
+  } else {
+    screenText.innerHTML = "KHÔNG CÓ TÍN HIỆU";
+  }
+}
+</script>
+
+</body>
+</html>
